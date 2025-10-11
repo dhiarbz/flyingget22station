@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
@@ -12,14 +13,14 @@ const Header = () => {
         {label: 'Kontak', href: '#contact'},
     ];
     return (
-        <header className='flex flex-wrap items-center justify-between bg-white p-[20px_30px] rounded-[20px] gap-y-3 relative'>
-            <div className="container mx-auto px-4 py-4">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
+        <header className='relative overflow-hidden min-h-screen lg:min-h-auto bg-background/100'>
+            <div className="container max-w-[1130px] mx-auto relative pt-10 lg:pt-10 px-4 lg:px-0 z-10">
+                <div className="flex flex-wrap items-center justify-between bg-blue-50 p-[20px_30px] rounded-[20px] gap-y-3 relative">
+                    <div className="flex items-center gap-3 space-x-2">
+                        <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
                             <span className='text-white font-bold text-sm'>FG</span>
                         </div>
-                        <span  className='text-xl font-bold text-foreground font-inter'>
+                        <span className='text-xl font-bold text-foreground'>
                             Flying Get 22 Station
                         </span>
                     </div>
@@ -30,19 +31,19 @@ const Header = () => {
                         <a 
                         key={item.label}
                         href={item.href}
-                        className='text-sm text-foreground/70 hover:text-foreground transition'
+                        className='text-sm text-muted-foreground hover:text-foreground transition-colors'
                         >
                             {item.label}
                         </a>
                         ))}
-                        <Button className='bg-gradient-primary hover:opacity-90 transition-opacity'>
+                        <Button className='bg-blue-500 hover:bg-blue-600 text-white transition-colors'>
                             Konsultasi Gratis
                         </Button>
                     </nav>
 
                     {/* Mobile Menu Button */}
                     <button
-                        className='md:hidden'
+                        className='lg:hidden'
                         onClick={() => setisMenuOpen(!isMenuOpen)}
                         aria-label='Toggle Menu'
                     >
@@ -54,26 +55,26 @@ const Header = () => {
                     </button>
                 </div>
 
-                    {/* Mobile Menu Navigation*/}
-                    {isMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4">
-            <div className="flex flex-col space-y-4">
-              {menuItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-muted-foreground hover:text-primary transition-colors font-medium"
-                  onClick={() => setisMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-              <Button className="bg-gradient-primary hover:opacity-90 transition-opacity w-full">
-                Konsultasi Gratis
-              </Button>
-            </div>
-          </nav>
-        )}
+                {/* Mobile Menu Navigation*/}
+                {isMenuOpen && (
+                    <nav className="lg:hidden mt-4 pb-4 border-t border-border pt-4">
+                        <div className="flex flex-col space-y-4">
+                        {menuItems.map((item) => (
+                            <a
+                            key={item.label}
+                            href={item.href}
+                            className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
+                            onClick={() => setisMenuOpen(false)}
+                            >
+                            {item.label}
+                            </a>
+                        ))}
+                        <Button className="bg-blue-500 hover:bg-blue-600 text-white transition-colors w-full mt-2">
+                            Konsultasi Gratis
+                        </Button>
+                        </div>
+                    </nav>
+                )}
             </div>
         </header>
     );
